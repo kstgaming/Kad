@@ -328,7 +328,7 @@ window.renderAt = t => {
   camera.position.set(Math.sin(c[1]) * c[2] + Math.sin(t * 31) * sh, c[3] + Math.sin(t * 37 + 1) * sh, Math.cos(c[1]) * c[2] + Math.sin(t * 29 + 2) * sh);
   camera.lookAt(0, c[4], 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const cs = cc.map(o => { const A = o.a + t * .012 * 20 / o.r; return { o, x: Math.sin(A) * o.r, z: Math.cos(A) * o.r }; }); cs.forEach(s => s.d = (s.x - camera.position.x) ** 2 + (s.o.y - camera.position.y) ** 2 + (s.z - camera.position.z) ** 2); cs.sort((a, b) => b.d - a.d);
-  cs.forEach((s, i) => { const b = s.o.b * (1 - st * .8), near = smooth(14, 30, Math.sqrt(s.d)); cl.a.setXYZW(i, s.x, s.o.y, s.z, s.o.s); cl.c.setXYZW(i, 1.12 * b + fl * .55, .8 * b + fl * .65, (.62 + st * .15) * b + fl * .95, .34 * cv * near); });
+  cs.forEach((s, i) => { const b = s.o.b * (1 - st * .8), dl = Math.sqrt(s.d), near = smooth(14, 30, dl) * lerp(1, smooth(c[2] - 17, c[2] - 7, dl), smooth(5.5, 6.4, t)); cl.a.setXYZW(i, s.x, s.o.y, s.z, s.o.s); cl.c.setXYZW(i, 1.12 * b + fl * .55, .8 * b + fl * .65, (.62 + st * .15) * b + fl * .95, .34 * cv * near); });
   cl.material.uniforms.fd.value = .004;
   for (const m of [dust, emb, cl]) { m.a.needsUpdate = m.c.needsUpdate = true; }
 
