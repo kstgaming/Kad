@@ -13,6 +13,6 @@ cues=json.load(open('titles/cues.json')); D=172; F=.45; inp=['-f','concat','-i',
 for i,(id,a,b) in enumerate(cues):
     d=b-a; inp+=['-loop',1,'-framerate',30,'-t',f'{d:.3f}','-i',f'titles/{id}.png']
     g.append(f"[{i+1}:v]format=rgba,fade=in:st=0:d={F}:alpha=1,fade=out:st={d-F:.3f}:d={F}:alpha=1,setpts=PTS-STARTPTS+{a}/TB[t{i}]"); g.append(f"{last}[t{i}]overlay=eof_action=pass:enable='between(t,{a},{b})'[v{i}]"); last=f'[v{i}]'
-g.append(f"{last}fade=in:st=162:d=0.01:enable=0,fade=out:st={D-.7}:d=.7,format=yuv420p[out]".replace("fade=in:st=162:d=0.01:enable=0,",""))
+g.append(f"{last}fade=in:st=162:d=0.01:enable=0,fade=out:st={D-.7}:d=0.7,format=yuv420p[out]".replace("fade=in:st=162:d=0.01:enable=0,",""))
 n=len(cues)+1
 ff(*inp,'-i','score.wav','-filter_complex',';'.join(g),'-map','[out]','-map',f'{n}:a','-t',D,'-r',30,'-c:v','libx264','-preset','medium','-b:v','4100k','-maxrate','9M','-bufsize','18M','-c:a','aac','-b:a','192k','-movflags','+faststart','iraq.mp4')
