@@ -4,3 +4,4 @@ frames/
 preview*.jpg
 clips/
 titles/
+scenes/*.json
