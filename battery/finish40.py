@@ -7,7 +7,7 @@ CAP=[(.06,1.1,'THIS JAR COULD BE'),(1.1,2.42,'2,000 YEARS OLD.'),(2.6,3.28,'INSI
 (10.12,11.75,'IT WAS FOUND NEAR BAGHDAD,'),(11.75,13.45,'IN 1936.'),(13.52,15.1,"THE HEAD OF THE MUSEUM'S LAB"),(15.1,16.54,'HAD A WILD THEORY:'),(16.65,18.3,'ANCIENT PEOPLE USED IT'),(18.3,20.2,'TO PLATE SILVER WITH GOLD.'),
 (20.32,22.4,'BUT NO ONE EVER FOUND ANY WIRES.'),(22.55,24.45,'OR ANYTHING FOR IT TO POWER.'),(24.58,25.95,"THEN THERE'S THIS CLUE:"),(26.02,27.75,'SIMILAR JARS, FOUND NEARBY,'),(27.75,29.55,'HELD TRACES OF PAPYRUS.'),(29.7,31.75,'SO MAYBE IT JUST PROTECTED A SCROLL.'),(31.92,33.2,'WE MAY NEVER KNOW.'),
 (33.35,34.3,'IN 2003,'),(34.3,36.1,'THE MUSEUM WAS LOOTED…'),(36.18,38.6,'AND THE JAR REPORTEDLY VANISHED.')]
-body="W,H="+src[1].split("W,H=")[1]; body=body.replace("(300 if 'ELECTRICITY' in t else 1430)","(300 if 'ELECTRICITY' in t else 1700 if a>=33.3 else 1500 if a>10 else 1430)").replace("titles/{i}.png","titles/f{i}.png"); exec(body)
+body="W,H="+src[1].split("W,H=")[1]; body=body.replace("(300 if 'ELECTRICITY' in t else 1430)","(300 if 'ELECTRICITY' in t else 330 if a>=33.3 or 13.5<a<16.6 else 1500 if a>10 else 1430)").replace("titles/{i}.png","titles/f{i}.png"); exec(body)
 # ---- voice ----
 x0=np.frombuffer(sp.run(['ffmpeg','-v','error','-i','vo2_raw.wav','-ac','1','-ar',str(R),'-f','s16le','-'],capture_output=True,check=True).stdout,'<i2')/32768; vo=np.zeros(n)
 for a,b,t in VO: s=x0[int(a*R):int(b*R)].copy(); k=int(.015*R); s[:k]*=np.linspace(0,1,k); s[-2*k:]*=np.linspace(1,0,2*k); i=int(t*R); s=s[:n-i]; vo[i:i+len(s)]+=s
