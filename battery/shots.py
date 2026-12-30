@@ -1,7 +1,7 @@
 # bv/bin/python shots.py <shot 1-5> <w> [frames a:b | list] ; 24 fps, film = 240 frames
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-SH={1:(0,58),2:(58,124),3:(124,168),4:(168,206),5:(206,240)}
+SH={1:(0,58),2:(58,124),3:(124,168),4:(168,206),5:(206,240),6:(240,323),7:(323,397),8:(397,485),9:(485,587),10:(587,709),11:(709,797),12:(797,936)}
 n=int(sys.argv[1]); W=int(sys.argv[2]); a,b=SH[n]
 S=reset(); D=S.world; D.use_nodes=True; bg=D.node_tree.nodes['Background'] if 'Background' in D.node_tree.nodes else D.node_tree.nodes.new('ShaderNodeBackground')
 V=Vector
@@ -56,7 +56,7 @@ def bolt(p0,p1,seed,m,r=.006,j=.04):
 def show(o,f0,f1):
     for f,h in ((a-2,True),(f0,False),(f1,True)): o.hide_render=h; o.keyframe_insert('hide_render',frame=f)
     ad=o.animation_data.action
-F=range(a-1,b+1); u=lambda f:(f-a)/24
+TICK=[]; F=range(a-1,b+1); u=lambda f:(f-a)/24
 if n in (1,5):
     j=desert(n==5); cam=Cam(.35 if n==1 else .3); k=bg.inputs
     if n==1:
@@ -99,6 +99,7 @@ elif n==3:
         for k_ in range(6): z=.18+.75*k_/5; move(o,f0+T*k_/5,(rr*math.cos(aa)+.006*math.sin(k_*2),-.006-abs(rr*math.sin(aa))*.2,min(z,.95)))
         show(o,f0,int(f0+T))
     for i in range(30): q=random.Random(50+i); z=q.uniform(.25,.95); s_=q.choice((-1,1)); o=bolt((s_*.03,-.05,z),(s_*.118,-.05,z+q.uniform(-.05,.05)),i,sp,.0028,.016); f0=a+27+i//2; show(o,f0,f0+2)
+elif n>5: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'more.py')).read(),'more.py','exec'))
 else:
     from PIL import Image, ImageDraw, ImageFont
     im=Image.new('RGB',(1024,1024),(226,208,168)); d=ImageDraw.Draw(im); q=random.Random(3)
@@ -131,4 +132,4 @@ import time
 for f in fr:
     p=os.path.abspath(f'{o}/{f:04d}.jpg')
     if os.path.exists(p) and not sel: continue
-    t=time.time(); S.frame_set(f); r.filepath=p[:-4]+'_tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(r.filepath,p); print('FRAME',f,round(time.time()-t,1),flush=True)
+    t=time.time(); S.frame_set(f); [k_(f) for k_ in TICK]; r.filepath=p[:-4]+'_tmp.jpg'; bpy.ops.render.render(write_still=True); os.replace(r.filepath,p); print('FRAME',f,round(time.time()-t,1),flush=True)
