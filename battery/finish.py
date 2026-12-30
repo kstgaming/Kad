@@ -1,12 +1,12 @@
 # python3 finish.py : frames/ -> battery.mp4 (captions + synthesised sound; mixes voice.wav if present)
 import numpy as np, wave, os, subprocess as sp
 from PIL import Image, ImageDraw, ImageFont
-CAP=[(.06,1.05,'THIS JAR IS ABOUT'),(1.05,2.42,'2,000 YEARS OLD.'),(2.46,3.2,'INSIDE:'),(3.2,4.12,'A COPPER TUBE'),(4.12,5.17,'AND AN IRON ROD.'),(5.46,6.6,'ADD VINEGAR…'),(7.03,8.42,'AND IT MAKES ELECTRICITY.'),(8.48,8.94,'SO…'),(8.94,10,'WAS IT A BATTERY?')]
+CAP=[(.06,1.05,'THIS JAR IS ABOUT'),(1.05,2.42,'2,000 YEARS OLD.'),(2.46,3.2,'INSIDE:'),(3.2,4.12,'A COPPER TUBE'),(4.12,5.17,'AND AN IRON ROD.'),(5.46,6.6,'ADD VINEGAR…'),(7.03,8.42,'AND IT MAKES ELECTRICITY.'),(8.584,8.94,'SO…'),(8.94,10,'WAS IT A BATTERY?')]
 W,H=1080,1920; os.makedirs('titles',exist_ok=True); F='/usr/share/fonts/truetype/'; font=next(p for p in (F+'inter/Inter-ExtraBold.ttf',F+'open-sans/OpenSans-ExtraBold.ttf',F+'liberation/LiberationSans-Bold.ttf',F+'dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)); print(font)
 for i,(a,b,t) in enumerate(CAP):
     im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im); f=ImageFont.truetype(font,74); w=t.split(); L=[t]
     if d.textlength(t,font=f)>900: k=min(range(1,len(w)),key=lambda k:abs(len(' '.join(w[:k]))-len(' '.join(w[k:])))); L=[' '.join(w[:k]),' '.join(w[k:])]
-    for j,l in enumerate(L): d.text((W/2,1430+j*92),l,font=f,fill='white',anchor='mm',stroke_width=8,stroke_fill=(0,0,0,235))
+    for j,l in enumerate(L): d.text((W/2,(300 if 'ELECTRICITY' in t else 1430)+j*92),l,font=f,fill='white',anchor='mm',stroke_width=8,stroke_fill=(0,0,0,235))
     im.save(f'titles/{i}.png')
 R=48000; n=10*R; g=np.random.default_rng(4); m=np.zeros((n,2)); nz=lambda k:g.standard_normal(k); norm=lambda x:x/(np.abs(x).max()+1e-9)
 def band(x,lo,hi): X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/R); return np.fft.irfft(X/(1+(f/hi)**6)*(1-1/(1+(f/lo)**6)),len(x))
