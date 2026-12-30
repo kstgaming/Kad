@@ -1,7 +1,7 @@
 # python3 finish.py : frames/ -> battery.mp4 (captions + synthesised sound; mixes voice.wav if present)
 import numpy as np, wave, os, subprocess as sp
 from PIL import Image, ImageDraw, ImageFont
-CAP=[(.1,1.0,'THIS JAR IS ABOUT'),(1.0,2.35,'2,000 YEARS OLD.'),(2.5,3.2,'INSIDE:'),(3.2,4.2,'A COPPER TUBE'),(4.2,5.1,'AND AN IRON ROD.'),(5.25,6.7,'ADD VINEGAR…'),(7.05,8.4,'AND IT MAKES ELECTRICITY.'),(8.65,10,'SO, WAS IT A BATTERY?')]
+CAP=[(.06,1.05,'THIS JAR IS ABOUT'),(1.05,2.42,'2,000 YEARS OLD.'),(2.46,3.2,'INSIDE:'),(3.2,4.12,'A COPPER TUBE'),(4.12,5.17,'AND AN IRON ROD.'),(5.46,6.6,'ADD VINEGAR…'),(7.03,8.42,'AND IT MAKES ELECTRICITY.'),(8.48,8.94,'SO…'),(8.94,10,'WAS IT A BATTERY?')]
 W,H=1080,1920; os.makedirs('titles',exist_ok=True); F='/usr/share/fonts/truetype/'; font=next(p for p in (F+'inter/Inter-ExtraBold.ttf',F+'open-sans/OpenSans-ExtraBold.ttf',F+'liberation/LiberationSans-Bold.ttf',F+'dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)); print(font)
 for i,(a,b,t) in enumerate(CAP):
     im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im); f=ImageFont.truetype(font,74); w=t.split(); L=[t]
@@ -36,6 +36,6 @@ f=wave.open('mix.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerat
 if __name__=='__main__' and os.path.exists('frames/0239.jpg'):
     I=[];G=['[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:.5[b]']; l='[b]'
     for i,(a,b,t) in enumerate(CAP): I+=['-i',f'titles/{i}.png']; G.append(f"{l}[{i+1}:v]overlay=enable='between(t,{a},{b-.001})'[o{i}]"); l=f'[o{i}]'
-    k=len(CAP)+1; v=os.path.exists('voice.wav'); A=f'[{k}:a]volume=.5[q];[q][{k+1}:a]amix=2:normalize=0:duration=first,' if v else f'[{k}:a]'
+    k=len(CAP)+1; v=os.path.exists('voice.wav'); A=f'[{k+1}:a]aformat=channel_layouts=stereo,asplit[v1][v2];[{k}:a]volume=.6[q];[q][v1]sidechaincompress=threshold=.04:ratio=5:attack=15:release=260[d];[d][v2]amix=2:normalize=0:duration=first,' if v else f'[{k}:a]'
     G.append(A+'loudnorm=I=-14:TP=-1.5[a]')
     sp.run(['ffmpeg','-v','error','-y','-framerate','24','-i','frames/%04d.jpg',*I,'-i','mix.wav',*(['-i','voice.wav'] if v else []),'-filter_complex',';'.join(G),'-map',l,'-map','[a]','-t','10','-r','24','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-b:a','192k','-movflags','+faststart','battery.mp4'],check=True)
