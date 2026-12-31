@@ -20,7 +20,7 @@ for i in range(22):                                                             
     for j in range(g.integers(2,5)): x=X(.09); add(np.sin(2*np.pi*(f*x+f*2.2*np.sin(x*35)/35))*np.hanning(len(x)),a+j*.12,.022,g.uniform(-.8,.8))
 lay(band(nz(n),4300,6200)*(.5+.5*np.sign(np.sin(2*np.pi*19*t)))*(.6+.4*np.sin(t*4)),summ,.018,-.4)                      # cicadas
 for a in (4.9,6.2,6.6): x=X(.45); add(np.sin(2*np.pi*(1150*x-450*x*x+18*np.sin(x*50)))*np.hanning(len(x)),a,.035,.6)    # gulls
-lay(band(nz(n),900,9000),aut,.085); lay(band(nz(n),150,700)*(.5+.5*np.sin(t*1.7)),aut,.06,-.3)                         # rain, wind
+lay(band(nz(n),900,9000),aut,.055); lay(band(nz(n),150,700)*(.5+.5*np.sin(t*1.7)),aut,.06,-.3)                         # rain, wind
 x=X(3.2); th=norm(band(nz(len(x)),28,170)*(np.exp(-x*1.1)+.5*np.exp(-((x-.9)/.25)**2))); add(th,8.35,.38)               # thunder
 w=nz(n); lay(band(w,260,620)*(.5+.5*np.sin(t*1.3+1)),win,.11,.3); lay(band(w,700,1100)*(.5+.5*np.sin(t*2.1)),win,.05,-.5)  # blizzard
 def whistle(d,v,a):
