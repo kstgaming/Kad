@@ -1,0 +1,5 @@
+frames/
+preview/
+sheet*.jpg
+*.wav
+__pycache__/
