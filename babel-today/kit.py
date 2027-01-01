@@ -136,13 +136,14 @@ def sky(lo=(.42,.66,.92),hi=(.018,.115,.50),cloud=.55,sun=(-.60,-.62,.52),haze=.
     cc=w.mix(shade,(1.15,1.13,1.10),(.52,.60,.72)); w.put(bg.inputs[0],w.mix(w.m('MULTIPLY',w.ss(cn,cloud,cloud+.075),w.ss(zz,.02,.10)),g,cc)); bg.inputs[1].default_value=.8
     sl=bpy.data.lights.new('sun','SUN'); so=bpy.data.objects.new('sun',sl); C.objects.link(so); sl.angle=.012; sl.energy=5.6; sl.color=(1.,.90,.74); so.rotation_mode='QUATERNION'; so.rotation_quaternion=V(sun).to_track_quat('Z','Y'); he.inputs[0].default_value=(*hc,1); he.inputs[1].default_value=.85; hd.node.outputs[0].default_value=haze
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); C.objects.link(cam); S.camera=cam; cam.rotation_mode='QUATERNION'; cd.clip_end=60000; cd.clip_start=.05; cd.sensor_fit='VERTICAL'; cd.sensor_height=36
-def path(K,f):                                           # K=(frame, position, look, lens)
+def path(K,f,mono=False):                                           # K=(frame, position, look, lens)
     i=max(0,min(len(K)-2,sum(f>=k[0] for k in K)-1)); a,b=K[i],K[i+1]; p,n=K[max(0,i-1)],K[min(len(K)-1,i+2)]; d=b[0]-a[0]; u=(f-a[0])/d; fl=lambda k:[*k[1],*k[2],k[3]]; o=[]
-    for q0,q1,q2,q3 in zip(fl(p),fl(a),fl(b),fl(n)): m1=(q2-q0)/(b[0]-p[0])*d; m2=(q3-q1)/(n[0]-a[0])*d; o.append((2*u**3-3*u**2+1)*q1+(u**3-2*u**2+u)*m1+(-2*u**3+3*u**2)*q2+(u**3-u**2)*m2)
+    for q0,q1,q2,q3 in zip(fl(p),fl(a),fl(b),fl(n)): m1=(q2-q0)/(b[0]-p[0])*d; m2=(q3-q1)/(n[0]-a[0])*d; c=q2-q1; m1,m2=[0. if m*c<=0 else math.copysign(min(abs(m),3*abs(c)),c) for m in (m1,m2)] if mono else (m1,m2); o.append((2*u**3-3*u**2+1)*q1+(u**3-2*u**2+u)*m1+(-2*u**3+3*u**2)*q2+(u**3-u**2)*m2)
     return o
-def shoot(K,F,shake=lambda f:0.,hand=.05,fstop=None,focus=None):
+def shoot(K,F,shake=lambda f:0.,hand=.05,fstop=None,focus=None,mono=False):      # mono: the path never overshoots a key
+    if os.environ.get('CAMLOG'): zs=[(round(path(K,f,mono)[2],2),f) for f in F]; print('CAMZ',min(zs),max(zs),'of',len(F),flush=True); os._exit(0)
     for f in F:
-        a=path(K,f); n=lambda k,s=1.:noise.noise(V((f*.06*s,k,0))); s=shake(f); P=V(a[:3])+V((n(1),n(2),n(3)))*hand+V((n(7,14),n(8,14),n(9,14)))*s; L=V(a[3:6])+V((n(4,14),0,n(5,14)))*s*1.4; cam.location=P; cam.rotation_quaternion=(L-P).to_track_quat('-Z','Y'); [cam.keyframe_insert(k,frame=f) for k in ('location','rotation_quaternion')]; keyf(cd,f,a[6],'lens')
+        a=path(K,f,mono); n=lambda k,s=1.:noise.noise(V((f*.06*s,k,0))); s=shake(f); P=V(a[:3])+V((n(1),n(2),n(3)))*hand+V((n(7,14),n(8,14),n(9,14)))*s; L=V(a[3:6])+V((n(4,14),0,n(5,14)))*s*1.4; cam.location=P; cam.rotation_quaternion=(L-P).to_track_quat('-Z','Y'); [cam.keyframe_insert(k,frame=f) for k in ('location','rotation_quaternion')]; keyf(cd,f,a[6],'lens')
         if fstop: cd.dof.use_dof=True; cd.dof.aperture_fstop=fstop; keyf(cd.dof,f,focus(f) if focus else (L-P).length,'focus_distance')
 def face(o,f):
     o.rotation_mode='QUATERNION'; o.rotation_quaternion=cam.rotation_quaternion; o.keyframe_insert('rotation_quaternion',frame=f)

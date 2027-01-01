@@ -275,7 +275,7 @@ if NAME=='press':                                        # one brick carries eve
     for f in F:
         pulse=.5+.5*math.sin(f*.45); hb.location=(bx_,-.10*smooth(0,8,f),bz_-.02*pulse); hb.scale=(1.01+.03*pulse,1.02,1.0-.06*pulse); key(hb,f,'location','scale'); HB.hide_render=True; HB.keyframe_insert('hide_render',frame=f)
         for e,i,j,k in AR: ph=((f/FPS*1.25+i*.37)%1); g=smooth(10+i*3,16+i*3,f); e.location=(bx_+j*(.9+.42*i),-.55-.10*i,bz_+.30+i*(1.15+.35*i)+.5*(1-ph)*(1+.4*i)); s=max(.001,g*(.65+.35*math.sin(ph*3.14))); e.scale=(s,s,s); key(e,f,'location','scale')
-    shoot([(0,(1.6,-9.,30.),(0,0,16.),24),(16,(.9,-3.3,1.5),(bx_,0,bz_+.15),27),(34,(.8,-3.3,1.2),(bx_,0,bz_+.35),27),(74,(.9,-5.4,.8),(.1,.4,9.),21),(N,(1.,-6.,.9),(.1,1.6,15.),19)],F,lambda f:.05*smooth(20,60,f),hand=.02)
+    shoot([(0,(1.6,-9.,30.),(0,0,16.),24),(16,(.9,-3.3,1.5),(bx_,0,bz_+.15),27),(34,(.8,-3.3,1.2),(bx_,0,bz_+.35),27),(74,(.9,-5.4,.8),(.1,.4,9.),21),(N,(1.,-6.,.9),(.1,1.6,15.),19)],F,lambda f:.05*smooth(20,60,f),hand=.02,mono=True)
 if NAME=='fall':
     sky(cyoff=.7); site(); TT=[tier(i,(clay,clay2)[i%2]) for i in range(3)]; piv=empty('pv',(0,0,Z0[2])); SG=shaft(40,piv); J=0
     for e in SG: e.location.z=e['z']-Z0[2]
