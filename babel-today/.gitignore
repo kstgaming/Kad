@@ -4,3 +4,6 @@ titles/
 *.wav
 __pycache__/
 sheet*.jpg
+preview_full/
+frames_full/
+stills/

@@ -146,10 +146,10 @@ def shoot(K,F,shake=lambda f:0.,hand=.05,fstop=None,focus=None):
         if fstop: cd.dof.use_dof=True; cd.dof.aperture_fstop=fstop; keyf(cd.dof,f,focus(f) if focus else (L-P).length,'focus_distance')
 def face(o,f):
     o.rotation_mode='QUATERNION'; o.rotation_quaternion=cam.rotation_quaternion; o.keyframe_insert('rotation_quaternion',frame=f)
-def render(W_,LIST,OUT):
+def render(W_,LIST,OUT,base=0):
     r=S.render; r.engine='CYCLES'; r.resolution_x=W_; r.resolution_y=W_*16//9; r.image_settings.file_format='JPEG'; r.image_settings.quality=95; r.use_motion_blur=True; r.motion_blur_shutter=.4; r.use_persistent_data=True; r.fps=24
     c=S.cycles; c.samples=int(os.environ.get('SPP',10)); c.use_adaptive_sampling=False; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.transparent_max_bounces=int(os.environ.get('TB',16)); c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
     S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=.12
     for m_ in bpy.data.materials: m_.cycles.emission_sampling='NONE'
     import time; print('objects',len(bpy.data.objects),flush=True)
-    for f in LIST: t=time.time(); S.frame_set(f); r.filepath=os.path.abspath(f'{OUT}/_tmp{f:04d}.jpg'); bpy.ops.render.render(write_still=True); os.replace(r.filepath,f'{OUT}/{f:04d}.jpg'); print('FRAME',f,round(time.time()-t,1),flush=True)
+    for f in LIST: t=time.time(); S.frame_set(f); g_=f+base; r.filepath=os.path.abspath(f'{OUT}/_tmp{g_:04d}.jpg'); bpy.ops.render.render(write_still=True); os.replace(r.filepath,f'{OUT}/{g_:04d}.jpg'); print('FRAME',g_,round(time.time()-t,1),flush=True)
