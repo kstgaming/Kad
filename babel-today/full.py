@@ -91,9 +91,9 @@ if NAME=='anc300':
     shoot([(0,(120,-262,66),(20,-6,40),27),(N,(84,-262,84),(17,-4,45),27)],F); measure(57,-50,2,20,tt=t_(10.56))
 if NAME=='anc2':                                         # the outline of the shape
     shoot([(0,(16,-262,56),(0,0,42),30),(N,(-20,-236,46),(0,0,44),30)],F); P=[]; x0=53
-    pr=[(91.5,0),(91.5,33),(78,33),(78,51),(60,51),(60,57),(51,57),(51,63),(42,63),(42,69),(33,69),(33,75),(24,75),(24,91)]; L=[(-w/2-1.5,z) for w,z in pr]+[(w/2+1.5,z) for w,z in reversed(pr)]; seg_=[(L[i],L[i+1]) for i in range(len(L)-1)]; D=[math.dist(a,b) for a,b in seg_]; tot=sum(D); a0=0
+    pr=[(91.5,0),(91.5,33),(78,33),(78,51),(60,51),(60,57),(51,57),(51,63),(42,63),(42,69),(33,69),(33,75),(24,75),(24,91)]; L=[(s*(w/2+1.2),-w/2-1.8,z) for s,P_ in ((-1,pr),(1,pr[::-1])) for w,z in P_]; seg_=[(L[i],L[i+1]) for i in range(len(L)-1)]; D=[math.dist(a,b) for a,b in seg_]; tot=sum(D); a0=0
     for (a,b_),d in zip(seg_,D):
-        e=empty('ln',(a[0],-56,a[1])); v=V((b_[0]-a[0],0,b_[1]-a[1])); e.rotation_mode='QUATERNION'; e.rotation_quaternion=v.to_track_quat('Z','Y'); b=B('ln',e); b.cyl(cy,(0,0,0),(0,0,1),1.15,seg=10); b.dome(cy,(0,0,0),1.15,(1,1,.02),10,4)
+        e=empty('ln',a); v=V(b_)-V(a); e.rotation_mode='QUATERNION'; e.rotation_quaternion=v.to_track_quat('Z','Y'); b=B('ln',e); b.cyl(cy,(0,0,0),(0,0,1),1.15,seg=10); b.dome(cy,(0,0,0),1.15,(1,1,.02),10,4)
         for o in b.done(0): P.append((o,a0/tot,d/tot,d))
         a0+=d
     for f in F:
@@ -140,8 +140,8 @@ if NAME=='map':
         for o in iq: o.location.z=-.09+z; key(o,f,'location')
         for o in ed+rv: o.location.z=.035+z; key(o,f,'location')
         v=(f-10)/7; pin.location=(bx,by,.26+(3*(1-v)**2 if 0<v<1 else 3 if v<=0 else 0)); pin.hide_render=False; key(pin,f,'location'); r=.06+.7*max(0,min(1,(f-17)/16)); rg.scale=(r,r,max(.02,(1-max(0,min(1,(f-17)/16))))*.6); key(rg,f,'scale')
-    shoot([(0,(1.5,-9.5,12.5),(.2,.3,0),30),(22,(.8,-6.2,8.3),(.25,-.1,.1),30),(N,(.3,-5.6,7.3),(.25,-.15,.15),30)],F,hand=.01)
-    hud(F,'BABYLON',.60,(.15,1.05,-7),t_(6.1)); hud(F,'IRAQ',.95,(0,-1.25,-7),t_(7.75),col=(1.,1.,1.),k=.9)
+    shoot([(0,(1.3,-10.,14.),(.1,.3,0),29),(22,(.45,-7.6,11.6),(-.05,.1,.1),29),(N,(.1,-7.2,11.1),(-.05,.1,.15),29)],F,hand=.01)
+    hud(F,'BABYLON',.60,(.15,1.05,-7),t_(6.1)); hud(F,'IRAQ',.85,(-.55,-.72,-7),t_(7.75),col=(1.,1.,1.),k=.9)
 if NAME=='tablet':
     from PIL import Image
     sky(lo=(.10,.07,.05),hi=(.02,.02,.03),cloud=.95,haze=0.,sun=(-.80,.15,.34)); im=Image.open(HERE+'/assets/tablet.png').convert('L').resize((450,600)); px=im.load(); nx,ny=450,600; v=[]; fc=[]
@@ -266,7 +266,7 @@ if NAME=='hot':
     shoot([(0,(1.5,-8.8,1.1),(-.1,0,3.3),27),(TB_-1,(.6,-5.9,1.5),(0,0,2.35),27),(N,(-.9,-7.9,1.9),(0,0,2.4),26)],F,lambda f:.02+.10*smooth(8,TB_,f)+(.35*math.exp(-(f-TB_)*.10) if f>=TB_ else 0),.03)
 if NAME=='press':                                        # one brick carries everything above it
     keyf(heat,0,0.); cl2=puffm('cl',(.93,.94,.96),1.7,.10,.42,1.1); b=B('up'); WT=clay; b.box(WT,(0,3.2,1010),(40,6,2000)); [b.box(clay2 if (k//4)%2 else clay,(0,-.02,9.5+k*9),(40,.3,.5)) for k in range(160)]; [b.box(clay,(-18+i*4.,-.3,1010),(1.7,.9,2000)) for i in range(10)]; b.done(0); gq=random.Random(7)
-    for i in range(15): o=puff(cl2,gq); s=gq.uniform(45,95); o.location=(gq.choice((-1,1))*gq.uniform(20,300),gq.uniform(-330,40),gq.uniform(700,900)); o.scale=(s,s,s*.6); o.visible_shadow=False
+    for i in range(0): o=puff(cl2,gq); s=gq.uniform(45,95); o.location=(gq.choice((-1,1))*gq.uniform(20,300),gq.uniform(-330,40),gq.uniform(700,900)); o.scale=(s,s,s*.6); o.visible_shadow=False
     HB=[x for x in BR if abs(x[1])<.35 and 1.2<x[2]<1.5][0][0]; hm=glow('hb',(1.,.30,.02),.9); hb=bpy.data.objects.new('hb',HB.data.copy()); hb.data.materials[0]=hm; C.objects.link(hb); bx_,bz_=HB.location.x,HB.location.z; AR=[]
     for i in range(7):
         for j in (-1,0,1):
