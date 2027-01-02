@@ -11,7 +11,7 @@ assert k==len(W)
 for a,b in zip(CAP,CAP[1:]): a[1]=b[0] if b[0]-a[1]<.45 else a[1]+.2
 CAP[-1][1]=D
 ts=lambda t:f'{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}'
-open('caps.ass','w').write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: c,Liberation Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+''.join(f"Dialogue: 0,{ts(a)},{ts(b)},c,,0,0,0,,{{\\pos(540,1500)\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{t}\n" for a,b,t in CAP))
+open('caps.ass','w').write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: c,Liberation Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1\n\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+''.join(f"Dialogue: 0,{ts(a)},{ts(b)},c,,0,0,0,,{{\\pos(540,{1090 if 52.2<a<54 else 1500})\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{t}\n" for a,b,t in CAP))
 # ---- effects
 t=np.arange(n)/R; rg=lambda lo,hi,d:band(nz(int(d*R)),lo,hi)
 def env(d,a,b): x=X(d); return np.clip(x/max(a,.001),0,1)*np.clip((d-x)/max(b,.001),0,1)
