@@ -324,7 +324,7 @@ if NAME=='taper':                                        # a wide-bottomed tower
         for f in F:
             u=smooth(t,t+10,f); L=max(2.05*big*2.2,2*w*u); e.location=(-L/2,y,z); key(e,f,'location'); arrow_len(A,f,L)
             for o in [*A[1],*[c for h in A[2] for c in h.children]]: o.hide_render=f<t; o.keyframe_insert('hide_render',frame=f)
-            S.frame_set(f); s=pop(f,t+4); tx.location=(0,y-200,z+(360 if txt=='WIDE' else 330)); tx.scale=(s,)*3; key(tx,f,'scale','location'); face(tx,f)
+            S.frame_set(f); s=pop(f,t+4); tx.location=(0,y-200,z+360) if txt=='WIDE' else (770,y-200,z-330); tx.scale=(s,)*3; key(tx,f,'scale','location'); face(tx,f)
 if NAME=='oxygen':
     sky(lo=(.30,.55,.95),hi=(.0015,.006,.05),cloud=.97,sun=(-.45,-.62,.42),haze=.00003,hc=(.50,.68,.95)); b=B('sm'); cl3=puffm('cl',(.93,.94,.96),1.7,.10,.42,1.1); g=random.Random(3); fr=relief('frost',(.52,.24,.10),(.72,.52,.38),(.85,.88,.92),1.2)
     b.box(clay,(0,-1.,-20),(9,7.2,39.6)); [b.box((clay,clay2)[(i+j)%2],(-4.05+i*.9+(j%2)*.0,-4.28+j*.45,-.12),(.86,.41,.24)) for i in range(10) for j in range(15)]; [b.box((clay,clay2)[(i+k)%2],(-4.05+i*.9+(k%2)*.45,s*2.25,.14+k*.27),(.86,.42,.25)) for s in (1,) for k in range(2) for i in range(9)]; [b.box((clay,clay2)[(i+k)%2],(4.25,-3.6+i*.9+(k%2)*.45,.14+k*.27),(.42,.86,.25)) for k in range(2) for i in range(6)]; pallet(b,-2.3,1.2,0,clay,.5); b.done(.02)
